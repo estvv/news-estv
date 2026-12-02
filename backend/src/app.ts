@@ -1,5 +1,4 @@
 import express from 'express';
-import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import routes from './routes/index.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -16,7 +15,6 @@ try {
 
 app.set('trust proxy', 2);
 
-app.use(cors());
 app.use(express.json());
 
 const apiLimiter = rateLimit({
@@ -31,6 +29,7 @@ app.use('/api', apiLimiter);
 app.get('/health', (_req, res) => {
   res.json({
     status: 'ok',
+    commit: process.env.APP_COMMIT || 'dev',
     timestamp: new Date().toISOString()
   });
 });
